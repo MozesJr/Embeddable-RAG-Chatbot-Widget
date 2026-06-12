@@ -1,0 +1,52 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: rag-chatbot-backend
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./backend/data:/app/data
+      - ./backend/chroma_db:/app/chroma_db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  widget:
+    build:
+      context: ./frontend-widget
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_BASE_URL=${WIDGET_API_BASE_URL:-http://localhost:8000}
+        - VITE_TENANT_ID=${TENANT_ID:-toko-maju-jaya}
+    container_name: rag-chatbot-widget
+    ports:
+      - "${WIDGET_PORT:-8080}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  admin:
+    build:
+      context: ./frontend-admin
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_BASE_URL=${ADMIN_API_BASE_URL:-http://localhost:8000}
+    container_name: rag-chatbot-admin
+    ports:
+      - "${ADMIN_PORT:-8081}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+networks:
+  default:
+    name: rag-chatbot-network

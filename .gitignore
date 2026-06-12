@@ -1,0 +1,25 @@
+# Env
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ChromaDB persisted data
+backend/chroma_db/
+!backend/chroma_db/.gitkeep
+
+# Uploaded admin documents & chat history db
+backend/data/uploaded_docs/*
+!backend/data/uploaded_docs/.gitkeep
+backend/chat_history.db
+
+# Node
+node_modules/
+dist/
+
+# Misc
+.DS_Store
+*.log

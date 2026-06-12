@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo - Toko Elektronik Maju Jaya</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f3f4f6;
+      color: #1f2937;
+    }
+    header {
+      background: #2563eb;
+      color: #fff;
+      padding: 20px 24px;
+    }
+    main {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      margin-bottom: 16px;
+    }
+    h2 { margin-bottom: 8px; }
+    p { line-height: 1.6; color: #4b5563; }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Toko Elektronik Maju Jaya</h1>
+    <p>Demo halaman website dengan embedded AI Chatbot Widget</p>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Selamat Datang!</h2>
+      <p>
+        Ini adalah halaman demo untuk menunjukkan bagaimana AI Chatbot Widget
+        di-embed ke website toko. Coba klik ikon chat di pojok kanan-bawah
+        untuk mulai bertanya tentang produk, harga, garansi, atau info toko.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Cara Embed ke Website Anda</h2>
+      <p>Cukup tambahkan 1 baris script tag berikut sebelum tag <code>&lt;/body&gt;</code>:</p>
+      <pre><code>&lt;script
+  src="http://localhost:8080/widget.js"
+  data-api-base="http://localhost:8000"
+  data-tenant-id="toko-maju-jaya"
+  data-title="Toko Elektronik Maju Jaya"
+  data-subtitle="Biasanya membalas dalam beberapa detik"
+  data-primary-color="#2563eb"
+  data-powered-by="Maju Jaya AI Assistant"
+  defer
+&gt;&lt;/script&gt;</code></pre>
+    </div>
+
+    <div class="card">
+      <h2>Contoh Pertanyaan</h2>
+      <p>Coba tanyakan ke chatbot:</p>
+      <ul style="margin-left: 20px; line-height: 1.8; color: #4b5563;">
+        <li>"Berapa harga AC 1 PK?"</li>
+        <li>"Bagaimana cara klaim garansi?"</li>
+        <li>"Jam operasional toko kapan?"</li>
+        <li>"Apakah ada COD?"</li>
+      </ul>
+    </div>
+  </main>
+
+  <!-- Embed Chatbot Widget -->
+  <script
+    src="/widget.js"
+    data-api-base="http://localhost:8000"
+    data-tenant-id="toko-maju-jaya"
+    data-title="Toko Elektronik Maju Jaya"
+    data-subtitle="Biasanya membalas dalam beberapa detik"
+    data-primary-color="#2563eb"
+    data-powered-by="Maju Jaya AI Assistant"
+    defer
+  ></script>
+</body>
+</html>
